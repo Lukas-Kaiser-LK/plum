@@ -5,6 +5,7 @@ const meetings = [
 
 const http = require("node:http");
 const server = http.createServer(function (request, response) {
+    response.setHeader("Access-Control-Allow-Origin", "*") // Google blocks different origins. But it's needed for local testing. Remove this part later.
     if(request.url == '/') {
         console.log('main page');
         response.end('plum, accurate meeting transcription tool');
