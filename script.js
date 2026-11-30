@@ -4,14 +4,14 @@ const meetingslist = document.querySelector("#meetingslist");
 // Load the previous meeting from the server.
 async function loadmeetings() {
     previousmeetings = await fetch("http://localhost:3000/meetings")
-    previousmeeetings = await previousmeetings.json();
-    console.log(previousmeeetings);
-    const meetingitem = document.createElement("li");
-    const meetingname = document.createElement("span");
-    meetingitem.append(meetingname);
-    console.log(meetingitem)
-    meetingname.append(previousmeeetings);
-    meetingslist.append(meetingitem);
+    previousmeetings = await previousmeetings.json();    
+    for (const previousmeeting of previousmeetings) { // Creating a loop for seperating previous meetings.
+        const meetingitem = document.createElement("li");
+        const meetingname = document.createElement("span");
+        meetingitem.append(meetingname);
+        meetingname.append(previousmeeting);
+        meetingslist.append(meetingitem);
+    }
 }
 loadmeetings();
 
@@ -72,7 +72,6 @@ meetingslist.addEventListener(
     "click",
     function (clickinfo) {
         //Enable name editing for the meetings.
-        console.log(clickinfo.target);
         console.log(clickinfo.target.tagName);
         const clickedmeeting = clickinfo.target;
         const editablemeeting = document.createElement("input"); //creating an editable meeting as an input
