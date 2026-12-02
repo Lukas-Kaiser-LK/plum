@@ -16,8 +16,25 @@ const server = http.createServer(function (request, response) {
     }
     else if(request.url == '/meetings/new') {
         console.log('newmeeting');
-        meetings.unshift('Plum Daily')
-        response.end(JSON.stringify(meetings));
+
+    // Recieve the created meeting data and save it into the server.
+        let chunks = ""
+        let createdmeeting
+        request.on("data", function (chunk) { // Recieve part of the new meeting name inside a chunk.
+            chunks = chunks + chunk // Gather every piece of chunk together.
+        })
+        request.on("end", function () { // Wait for all the chunks to arrive.
+            createdmeeting = JSON.parse(chunks.toString()) // Turn the chunks into JSON text, then into a JavaScript value/
+            meetings.unshift(createdmeeting) // Add the new meeting name into the meeting list.
+        })
+
+
+        // console.log("test ",requesttext)
+        // console.log("body ",requestbody)
+        // let createdmeeting = JSON.parse(request.body)
+        // console.log(createdmeeting)
+        // createdmeeting = createdmeeting.json()
+        // meetings.unshift(createdmeeting);
     }
     else if(request.url == '/login') {
         console.log("login");

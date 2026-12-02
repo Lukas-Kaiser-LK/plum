@@ -3,7 +3,7 @@ const meetingslist = document.querySelector("#meetingslist");
 
 // Load the previous meeting from the server.
 async function loadmeetings() {
-    previousmeetings = await fetch("http://localhost:3000/meetings")
+    let previousmeetings = await fetch("http://localhost:3000/meetings")
     previousmeetings = await previousmeetings.json();    
     for (const previousmeeting of previousmeetings) { // Creating a loop for seperating previous meetings.
         const meetingitem = document.createElement("li");
@@ -29,13 +29,12 @@ createmeetingbutton.addEventListener(
         meetingslist.prepend(meetingitem);
         meetingname.click();
 
-        const answer = await fetch("http://localhost:3000/meetings/new");
-        const textanswer = await answer.text();
-        console.log(textanswer);
-        const previousmeeetings = JSON.parse(textanswer);
-        console.log(previousmeeetings);
-    }
-);
+        await fetch("http://localhost:3000/meetings/new", { //Triggering meeting creation in the server.
+            method: "POST", // What kind of response we are sending to server.
+            // headers: {"Content-Type": "application/json"}, // Info we are responding is in JSON format.
+            body: JSON.stringify(meetingname.textContent), // The info (meeting name) we are responding to the server.
+        });
+});
 
 // Shotcut for creating a meeting.
 let ntimestamp
@@ -67,21 +66,23 @@ addEventListener(
     }
 )
 
-//Edit meeting names.
+// Edit meeting names.
 meetingslist.addEventListener(
     "click",
     function (clickinfo) {
-        //Enable name editing for the meetings.
+        // Enable name editing for the meetings.
         console.log(clickinfo.target.tagName);
         const clickedmeeting = clickinfo.target;
-        const editablemeeting = document.createElement("input"); //creating an editable meeting as an input
+        let meetingname = clickedmeeting.textContent
+        const editablemeeting = document.createElement("input"); // creating an editable meeting as an input
         if(clickedmeeting.tagName == "SPAN") {
-            editablemeeting.value = clickedmeeting.textContent; //the default value of the editable meeting
+            editablemeeting.value = meetingname; // the default value of the editable meeting
             clickedmeeting.replaceWith(editablemeeting);
             editablemeeting.focus();
             editablemeeting.select();
 
-        //Save the edited meeting name.
+        // Save the edited meeting name.
+            // Shortcuts for saving the name.
             editablemeeting.addEventListener(
                 "keydown",
                 function (keyinfo) {
@@ -90,11 +91,15 @@ meetingslist.addEventListener(
                     }
                 }
             )
+
+            // Saving function.
             editablemeeting.addEventListener(
                 "blur",
                 function (focusinfo) {
-                    clickedmeeting.textContent = editablemeeting.value;
-                    clickedmeeting.textContent = clickedmeeting.textContent.trim();
+                    meetingname = editablemeeting.value; // Update the meeting name with the new name.
+                    meetingname = transliterate(meetingname) // Enforce latin alphabet.
+                    meetingname = meetingname.trim() // Trim the whitespaces.
+                    clickedmeeting.textContent = meetingname;
                     editablemeeting.replaceWith(clickedmeeting);
                 }
             )
