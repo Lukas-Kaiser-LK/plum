@@ -15,7 +15,7 @@ async function loadmeetings() {
 }
 loadmeetings();
 
-//Create a new meeting item.
+// Create a new meeting item.
 let meetingname;
 createmeetingbutton.addEventListener(
     "click",
@@ -29,7 +29,7 @@ createmeetingbutton.addEventListener(
         meetingslist.prepend(meetingitem);
         meetingname.click();
 
-        await fetch("http://localhost:3000/meetings/new", { //Triggering meeting creation in the server.
+        await fetch("http://localhost:3000/meetings/new", { // Triggering meeting creation in the server.
             method: "POST", // What kind of response we are sending to server.
             // headers: {"Content-Type": "application/json"}, // Info we are responding is in JSON format.
             body: JSON.stringify(meetingname.textContent), // The info (meeting name) we are responding to the server.
@@ -42,7 +42,7 @@ let mtimestamp
 addEventListener(
     "keydown",
     function (keyinfo) {
-        if(keyinfo.target.tagName != "INPUT") { //If user is not curently editing a meeting.
+        if(keyinfo.target.tagName != "INPUT") { // If user is not curently editing a meeting.
             if(keyinfo.key == "n") {
                 // Measures N timestamp.
                 ntimestamp = keyinfo.timeStamp;

@@ -28,13 +28,6 @@ const server = http.createServer(function (request, response) {
             meetings.unshift(createdmeeting) // Add the new meeting name into the meeting list.
         })
 
-
-        // console.log("test ",requesttext)
-        // console.log("body ",requestbody)
-        // let createdmeeting = JSON.parse(request.body)
-        // console.log(createdmeeting)
-        // createdmeeting = createdmeeting.json()
-        // meetings.unshift(createdmeeting);
     }
     else if(request.url == '/login') {
         console.log("login");
