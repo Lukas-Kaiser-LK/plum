@@ -31,13 +31,15 @@ createmeetingbutton.addEventListener(
         meetingname.textContent = "New Meeting | " + today;
         meetingslist.prepend(meetingitem);
         meetingname.click();
-        console.log(meetingitem)
-
         await fetch("http://localhost:3000/meetings/new", { // Triggering meeting creation in the server.
-            method: "POST", // What kind of response we are sending to server.
+            method: "POST", // What kind of request we are sending to server.
             // headers: {"Content-Type": "application/json"}, // Info we are responding is in JSON format.
-            body: JSON.stringify(meetingname.textContent), // The info (meeting name) we are responding to the server.
-        });
+            body: JSON.stringify({
+                "name": meetingname.textContent,
+                'id': id 
+            }),
+        },
+    );
 });
 
 // Shotcut for creating a meeting.
