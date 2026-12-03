@@ -24,11 +24,14 @@ createmeetingbutton.addEventListener(
         const meetingitem = document.createElement("li");
         const meetingname = document.createElement("span");
         const today = new Date().toLocaleDateString("us-US",{day: "numeric", month: "long", year: "numeric"});
+        const id = crypto.randomUUID(); // Create a meeting id.
+        meetingitem.dataset.meetingid = id
         meetingname.tabIndex = "0";
         meetingitem.append(meetingname);
         meetingname.textContent = "New Meeting | " + today;
         meetingslist.prepend(meetingitem);
         meetingname.click();
+        console.log(meetingitem)
 
         await fetch("http://localhost:3000/meetings/new", { // Triggering meeting creation in the server.
             method: "POST", // What kind of response we are sending to server.
