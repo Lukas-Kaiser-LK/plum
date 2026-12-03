@@ -23,8 +23,7 @@ const server = http.createServer(function (request, response) {
     }
     else if(request.url == '/meetings/new') {
         console.log('newmeeting');
-
-    // Recieve the created meeting data and save it into the server.
+        // Recieve the created meeting data and save it into the server.
         let chunks = ""
         let createdmeeting
         request.on("data", function (chunk) { // Recieve part of the new meeting name inside a chunk.
@@ -33,6 +32,26 @@ const server = http.createServer(function (request, response) {
         request.on("end", function () { // Wait for all the chunks to arrive.
             createdmeeting = JSON.parse(chunks.toString()) // Turn the chunks into JSON text, then into a JavaScript value/
             meetings.unshift(createdmeeting) // Add the new meeting name into the meeting list.
+        })
+    }
+    else if(request.url == '/meetings/update') {
+        console.log('meetingupdate');
+        // Recieve the updated meeting data and change the info in the server.
+        let chunks = ""
+        let meetindid
+        let meetinname
+        let updatedmeeting
+        request.on("data", function (chunk) { // Recieve part of the new meeting name inside a chunk.
+            chunks = chunks + chunk // Gather every piece of chunk together.
+        })
+        request.on("end", function () { // Wait for all the chunks to arrive.
+            updatedmeeting = JSON.parse(chunks.toString()) // Turn the chunks into JSON text, then into a JavaScript value/
+
+            for (const meeting of meetings) {
+                if (meeting.id == updatedmeeting.id) {
+                    meeting.name = updatedmeeting.name
+                }
+            }
         })
 
     }

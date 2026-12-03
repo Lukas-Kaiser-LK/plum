@@ -77,11 +77,12 @@ meetingslist.addEventListener(
     "click",
     function (clickinfo) {
         // Enable name editing for the meetings.
-        console.log(clickinfo.target.tagName);
         const clickedmeeting = clickinfo.target;
         let meetingname = clickedmeeting.textContent
-        const editablemeeting = document.createElement("input"); // creating an editable meeting as an input
-        if(clickedmeeting.tagName == "SPAN") {
+        const editablemeeting = document.createElement("input"); // Create editable meeting as an input
+        const meetingid = clickinfo.target.parentElement.dataset.meetingid // Identify the meeting id.
+
+        if(clickedmeeting.tagName == "SPAN") { // Trigger of identifying meeting name is clicked.
             editablemeeting.value = meetingname; // the default value of the editable meeting
             clickedmeeting.replaceWith(editablemeeting);
             editablemeeting.focus();
@@ -97,16 +98,26 @@ meetingslist.addEventListener(
                     }
                 }
             )
-
             // Saving function.
             editablemeeting.addEventListener(
                 "blur",
-                function (focusinfo) {
+                async function (focusinfo) {
                     meetingname = editablemeeting.value; // Update the meeting name with the new name.
                     meetingname = transliterate(meetingname) // Enforce latin alphabet.
                     meetingname = meetingname.trim() // Trim the whitespaces.
                     clickedmeeting.textContent = meetingname;
                     editablemeeting.replaceWith(clickedmeeting);
+
+                    // Send the new meeting name to the server.
+                    await fetch("http://localhost:3000/meetings/update", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            "name": meetingname,
+                            "id": meetingid
+                        })
+
+                    })
+
                 }
             )
         }
