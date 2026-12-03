@@ -1,7 +1,14 @@
 // const meetingname = document.querySelector(meetingname)
 const meetings = [
-    'Plum Brainstroming',
-    'Robotics Meeting 2'];
+    {
+        id: '001',
+        name: 'Plum Brainstroming'
+    },
+    {
+        id: '001',
+        name: 'Robotics Meeting 2'
+    }
+];
 
 const http = require("node:http");
 const server = http.createServer(function (request, response) {

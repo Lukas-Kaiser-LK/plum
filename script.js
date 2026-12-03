@@ -4,12 +4,13 @@ const meetingslist = document.querySelector("#meetingslist");
 // Load the previous meeting from the server.
 async function loadmeetings() {
     let previousmeetings = await fetch("http://localhost:3000/meetings")
-    previousmeetings = await previousmeetings.json();    
+    previousmeetings = await previousmeetings.json(); 
     for (const previousmeeting of previousmeetings) { // Creating a loop for seperating previous meetings.
         const meetingitem = document.createElement("li");
         const meetingname = document.createElement("span");
+        meetingitem.dataset.meetingid = previousmeeting.id
         meetingitem.append(meetingname);
-        meetingname.append(previousmeeting);
+        meetingname.append(previousmeeting.name);
         meetingslist.append(meetingitem);
     }
 }
