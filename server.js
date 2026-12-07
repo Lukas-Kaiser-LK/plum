@@ -1,72 +1,44 @@
-// const meetingname = document.querySelector(meetingname)
+const express = require("express");
+const app = express();
+app.use(express.json()); // Parse incoming JSON requests
+
+// "Cross-Origin Resource Sharing.". Makes the frontend work even the origin is different. Remove it once deployed.
+const cors = require("cors");
+app.use(cors());
+
 const meetings = [
     {
-        id: 'ba29574a-c952-4a8d-ac71-88fb92876cd7',
-        name: 'Plum Brainstroming'
-    },
-    {
-        id: '1186a9fc-5e1a-4253-967a-f8c7b088c877',
-        name: 'Robotics Meeting 2'
+        id: 'ba29574a-c952-4a8d-ac71-88fb92576cd7',
+        name: 'Flying Creativity'
     }
 ];
 
-const http = require("node:http");
-const server = http.createServer(function (request, response) {
-    response.setHeader("Access-Control-Allow-Origin", "*") // Google blocks different origins. But it's needed for local testing. Remove this part later.
-    if(request.url == '/') {
-        console.log('main page');
-        response.end('plum, accurate meeting transcription tool');
-    }
-    else if(request.url == '/meetings') {
-        console.log("meetings");
-        response.end(JSON.stringify(meetings))
-    }
-    else if(request.url == '/meetings/new') {
-        console.log('newmeeting');
-        // Recieve the created meeting data and save it into the server.
-        let chunks = ""
-        let createdmeeting
-        request.on("data", function (chunk) { // Recieve part of the new meeting name inside a chunk.
-            chunks = chunks + chunk // Gather every piece of chunk together.
-        })
-        request.on("end", function () { // Wait for all the chunks to arrive.
-            createdmeeting = JSON.parse(chunks.toString()) // Turn the chunks into JSON text, then into a JavaScript value/
-            meetings.unshift(createdmeeting) // Add the new meeting name into the meeting list.
-        })
-    }
-    else if(request.url == '/meetings/update') {
-        console.log('meetingupdate');
-        // Recieve the updated meeting data and change the info in the server.
-        let chunks = ""
-        let meetindid
-        let meetinname
-        let updatedmeeting
-        request.on("data", function (chunk) { // Recieve part of the new meeting name inside a chunk.
-            chunks = chunks + chunk // Gather every piece of chunk together.
-        })
-        request.on("end", function () { // Wait for all the chunks to arrive.
-            updatedmeeting = JSON.parse(chunks.toString()) // Turn the chunks into JSON text, then into a JavaScript value/
+app.get("/meetings", function(req, res) {
+    res.json(meetings)
+})
 
-            for (const meeting of meetings) {
-                if (meeting.id == updatedmeeting.id) {
-                    meeting.name = updatedmeeting.name
-                }
-            }
-        })
+// Recieve the created new meeting. Add into the meeting list.
+app.post("/meetings/new", function(req, res) {
+    meetings.unshift(req.body)
+    console.log('New Meting is created.')
+    res.send()
+})
 
-    }
-    else if(request.url == '/login') {
-        console.log("login");
-        response.end('please login with your apple account');
-    }
-    else if(request.url == '/about') {
-        console.log("about");
-        response.end('plum is founded 6 months later from now');
-    }
-    else {
-        response.end('page not found');
-    }
-}
-);
-server.listen(3000);
-console.log("Server status:",server.listening);
+// Recieve the new meeting name. Update it's name.
+app.post("/meetings/update", function(req, res) {
+    console.log("Meeting Name is set to:", req.body)
+
+    for (const meeting of meetings) {
+        if(meeting.id == req.body.id) {
+            meeting.name = req.body.name
+        }
+    } 
+    res.send()
+})
+
+app.get("/about", function(req, res) {
+    res.send("About me!")
+})
+
+const server = app.listen(3001)
+console.log("Server Listen:", server.listening)
