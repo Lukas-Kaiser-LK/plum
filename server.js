@@ -2,9 +2,7 @@ const express = require("express");
 const app = express();
 app.use(express.json()); // Parse incoming JSON requests
 
-// "Cross-Origin Resource Sharing.". Makes the frontend work even the origin is different. Remove it once deployed.
-const cors = require("cors");
-app.use(cors());
+app.use(express.static("public"));
 
 const meetings = [
     {
@@ -14,18 +12,23 @@ const meetings = [
 ];
 
 app.get("/meetings", function(req, res) {
+    console.log(__dirname)
+    res.sendFile(__dirname + "/public/meetings.html")
+})
+
+app.get("/api/meetings", function(req, res) {
     res.json(meetings)
 })
 
 // Recieve the created new meeting. Add into the meeting list.
-app.post("/meetings/new", function(req, res) {
+app.post("/api/meetings/new", function(req, res) {
     meetings.unshift(req.body)
     console.log('New Meting is created.')
     res.send()
 })
 
 // Recieve the new meeting name. Update it's name.
-app.post("/meetings/update", function(req, res) {
+app.post("/api/meetings/update", function(req, res) {
     console.log("Meeting Name is set to:", req.body)
 
     for (const meeting of meetings) {

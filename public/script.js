@@ -3,7 +3,7 @@ const meetingslist = document.querySelector("#meetingslist");
 
 // Load the previous meeting from the server.
 async function loadmeetings() {
-    let previousmeetings = await fetch("http://localhost:3001/meetings")
+    let previousmeetings = await fetch("/api/meetings")
     previousmeetings = await previousmeetings.json(); 
     for (const previousmeeting of previousmeetings) { // Creating a loop for seperating previous meetings.
         const meetingitem = document.createElement("li");
@@ -31,7 +31,7 @@ createmeetingbutton.addEventListener(
         meetingname.textContent = "New Meeting | " + today;
         meetingslist.prepend(meetingitem);
         meetingname.click();
-        await fetch("http://localhost:3001/meetings/new", { // Triggering meeting creation in the server.
+        await fetch("/api/meetings/new", { // Triggering meeting creation in the server.
             method: "POST", // What kind of request we are sending to server.
             headers: {"Content-Type": "application/json"}, // Info we are responding is in JSON format.
             body: JSON.stringify({
@@ -109,7 +109,7 @@ meetingslist.addEventListener(
                     editablemeeting.replaceWith(clickedmeeting);
 
                     // Send the new meeting name to the server.
-                    await fetch("http://localhost:3001/meetings/update", {
+                    await fetch("/api/meetings/update", {
                         method: "POST",
                         headers: {"Content-Type": "application/json"}, // Info we are responding is in JSON format.
                         body: JSON.stringify({
